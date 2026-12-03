@@ -3,8 +3,8 @@ import { MatCardModule } from '@angular/material/card';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProductosService } from '../../../../core/services/productos.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Subscription } from 'rxjs';
-import { ProductElement } from '../../../../core/models/interfaces/product';
+import { map, Subscription, tap } from 'rxjs';
+import { Product, ProductElement } from '../../../../core/models/interfaces/product';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 
 @Component({
@@ -57,4 +57,5 @@ export class ProductoDetalle implements OnInit, OnDestroy {
   public handlePageEvent(pageEvent: PageEvent) {
     this.pageIndex.set(pageEvent.pageIndex);
   }
+
 }
