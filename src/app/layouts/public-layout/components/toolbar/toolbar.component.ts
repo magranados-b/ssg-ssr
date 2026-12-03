@@ -18,7 +18,7 @@ import { isPlatformBrowser } from '@angular/common';
     MatMenuModule,
     MatSlideToggleModule,
     RouterLink,
-    RouterLinkActive
+    RouterLinkActive,
   ],
   selector: 'app-toolbar',
   styleUrl: './toolbar.component.scss',
@@ -33,7 +33,7 @@ export class ToolbarComponent implements OnInit {
 
   ngOnInit(): void {
     const theme: string = this.getTheme();
-    this.changeTheme(theme);
+    theme === 'dark' ? this.checked.set(true) : this.checked.set(false);
   }
 
   public onToggleChange(event: MatSlideToggleChange): void {
